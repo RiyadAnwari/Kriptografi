@@ -1,0 +1,9 @@
+{
+  "name": "kriptolab-kriptografi-klasik",
+  "version": "1.0.0",
+  "description": "Aplikasi GUI Kriptografi Klasik Berbasis Web (Vigenere, Auto-Key, Extended Vigenere, Playfair, Affine, Hill)",
+  "scripts": {
+    "start": "powershell -NoProfile -Command \"Start-Process 'http://localhost:8080/index.html'; python -m http.server 8080\"",
+    "test": "node --test tests/ciphers.test.mjs"
+  }
+}

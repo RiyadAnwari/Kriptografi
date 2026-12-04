@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Jalankan Web Kriptolab (Chrome)",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:8080/index.html",
+      "webRoot": "${workspaceFolder}",
+      "preLaunchTask": "Jalankan Server Web Kriptolab"
+    },
+    {
+      "name": "Jalankan Web Kriptolab (Edge)",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://localhost:8080/index.html",
+      "webRoot": "${workspaceFolder}",
+      "preLaunchTask": "Jalankan Server Web Kriptolab"
+    }
+  ]
+}

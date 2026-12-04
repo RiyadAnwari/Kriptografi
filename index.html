@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kriptolab — Futuristic Cryptography Laboratory</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322d3ee' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='11' width='18' height='11' rx='2'/%3E%3Cpath d='M7 11V7a5 5 0 0 1 10 0v4'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Subtle Futuristic Ambient Backdrop -->
+  <div class="cyber-backdrop" aria-hidden="true">
+    <div class="cyber-grid"></div>
+    <canvas id="cyberCanvas" class="cyber-canvas"></canvas>
+    <div class="ambient-orb orb-blue"></div>
+    <div class="ambient-orb orb-purple"></div>
+    <div class="ambient-orb orb-cyan"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- 1. NAVBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="mobileMenuBtn" class="icon-btn mobile-only" type="button" aria-label="Buka menu algoritma">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <div class="brand">
+          <div class="brand-mark">
+            <img src="assets/logo-unp.png" alt="Logo Universitas Negeri Padang" class="brand-logo-img">
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">Kriptolab</span>
+            <span class="brand-subtitle">Muhammad Riyad Anwari (24343044). Informatika S1</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="view-tabs" role="tablist" aria-label="Navigasi Utama">
+          <button class="view-tab active" data-view="workbench" role="tab" aria-selected="true" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+            <span>Workbench</span>
+          </button>
+          <button class="view-tab" data-view="history" role="tab" aria-selected="false" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span>Riwayat</span>
+            <span id="historyBadge" class="badge-count">0</span>
+          </button>
+          <button class="view-tab" data-view="guide" role="tab" aria-selected="false" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span>Teori &amp; Rumus</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-layout">
+      <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+      <!-- 2. SIDEBAR -->
+      <aside id="sidebar" class="sidebar glass-panel" aria-label="Pilih Algoritma Kriptografi">
+        <div class="sidebar-section">
+          <p class="sidebar-label">Polialfabetik &amp; Biner</p>
+          <nav class="algo-nav">
+            <button class="algo-item active" data-algo="vigenere" type="button">
+              <span class="algo-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
+                </svg>
+              </span>
+              <span class="algo-meta">
+                <span class="algo-name">Vigenere Standard</span>
+                <span class="algo-tag">26 Huruf Alfabet</span>
+              </span>
+            </button>
+
+            <button class="algo-item" data-algo="autokey" type="button">
+              <span class="algo-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                </svg>
+              </span>
+              <span class="algo-meta">
+                <span class="algo-name">Auto-Key Vigenere</span>
+                <span class="algo-tag">26 Huruf Alfabet</span>
+              </span>
+            </button>
+
+            <button class="algo-item" data-algo="extended" type="button">
+              <span class="algo-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                  <rect x="9" y="9" width="6" height="6"></rect>
+                  <line x1="9" y1="1" x2="9" y2="4"></line>
+                  <line x1="15" y1="1" x2="15" y2="4"></line>
+                  <line x1="9" y1="20" x2="9" y2="23"></line>
+                  <line x1="15" y1="20" x2="15" y2="23"></line>
+                  <line x1="20" y1="9" x2="23" y2="9"></line>
+                  <line x1="20" y1="14" x2="23" y2="14"></line>
+                  <line x1="1" y1="9" x2="4" y2="9"></line>
+                  <line x1="1" y1="14" x2="4" y2="14"></line>
+                </svg>
+              </span>
+              <span class="algo-meta">
+                <span class="algo-name">Extended Vigenere</span>
+                <span class="algo-tag">256 Karakter ASCII</span>
+              </span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="sidebar-section">
+          <p class="sidebar-label">Digraf &amp; Aljabar Modulo</p>
+          <nav class="algo-nav">
+            <button class="algo-item" data-algo="playfair" type="button">
+              <span class="algo-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                  <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                </svg>
+              </span>
+              <span class="algo-meta">
+                <span class="algo-name">Playfair Cipher</span>
+                <span class="algo-tag">26 Huruf · Matriks 5×5</span>
+              </span>
+            </button>
+
+            <button class="algo-item" data-algo="affine" type="button">
+              <span class="algo-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 3v18h18"></path>
+                  <path d="M7 16l4-6 4 2 5-8"></path>
+                </svg>
+              </span>
+              <span class="algo-meta">
+                <span class="algo-name">Affine Cipher</span>
+                <span class="algo-tag">26 Huruf · Mod 26</span>
+              </span>
+            </button>
+
+            <button class="algo-item" data-algo="hill" type="button">
+              <span class="algo-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 4H4v16h3"></path>
+                  <path d="M17 4h3v16h-3"></path>
+                  <circle cx="9.5" cy="9.5" r="1"></circle>
+                  <circle cx="14.5" cy="9.5" r="1"></circle>
+                  <circle cx="9.5" cy="14.5" r="1"></circle>
+                  <circle cx="14.5" cy="14.5" r="1"></circle>
+                </svg>
+              </span>
+              <span class="algo-meta">
+                <span class="algo-name">Hill Cipher</span>
+                <span class="algo-tag">26 Huruf · Matriks n×n</span>
+              </span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="spec-note">
+            <div class="spec-note-head">
+              <span class="status-dot"></span>
+              <strong>Protokol 26 Alfabet</strong>
+            </div>
+            <p>Angka, spasi, dan tanda baca dibuang otomatis dari plainteks dan cipherteks.</p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Workspace Area -->
+      <main class="content-area">
+        <!-- VIEW 1: WORKBENCH -->
+        <section id="view-workbench" class="view-panel active">
+          <!-- 3. HERO SECTION -->
+          <div class="hero-card glass-panel">
+            <div class="hero-content">
+              <div class="hero-eyebrow">
+                <span class="pulse-dot"></span>
+                <span>PROJECT AKHIR MATA KULIAH KRIPTOGRAFI · UNIVERSITAS NEGERI PADANG</span>
+              </div>
+              <h1 class="hero-title">Explore the World of <span class="gradient-text">Cryptography</span></h1>
+              <p class="hero-desc">
+                Laboratorium interaktif untuk menguji, memvisualisasikan, dan menganalisis enam algoritma kriptografi klasik—mulai dari substitusi polialfabetik, pemrosesan file biner 256 ASCII, hingga aljabar matriks modulo.
+              </p>
+              <div class="hero-metrics">
+                <div class="metric-chip">
+                  <span class="metric-val">6</span>
+                  <span class="metric-lbl">Algoritma Klasik</span>
+                </div>
+                <div class="metric-chip">
+                  <span class="metric-val">26 / 256</span>
+                  <span class="metric-lbl">Alfabet &amp; Byte ASCII</span>
+                </div>
+                <div class="metric-chip">
+                  <span class="metric-val">Lossless</span>
+                  <span class="metric-lbl">Teks &amp; File Biner</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Abstract Digital Network & Live Cipher Matrix Visual -->
+            <div class="hero-visual" aria-hidden="true">
+              <svg class="hero-network-svg" viewBox="0 0 280 180" fill="none">
+                <g stroke="rgba(34, 211, 238, 0.22)" stroke-width="1">
+                  <line x1="36" y1="42" x2="112" y2="28"/>
+                  <line x1="112" y1="28" x2="210" y2="48"/>
+                  <line x1="36" y1="42" x2="88" y2="110"/>
+                  <line x1="112" y1="28" x2="152" y2="96"/>
+                  <line x1="210" y1="48" x2="152" y2="96"/>
+                  <line x1="88" y1="110" x2="152" y2="96"/>
+                  <line x1="152" y1="96" x2="236" y2="138"/>
+                  <line x1="88" y1="110" x2="54" y2="156"/>
+                  <line x1="152" y1="96" x2="132" y2="158"/>
+                </g>
+                <g class="network-nodes">
+                  <circle cx="36" cy="42" r="4" fill="#2563EB"/>
+                  <circle cx="112" cy="28" r="5" fill="#22D3EE"/>
+                  <circle cx="210" cy="48" r="4" fill="#8B5CF6"/>
+                  <circle cx="88" cy="110" r="4.5" fill="#22D3EE"/>
+                  <circle cx="152" cy="96" r="6" fill="#2563EB"/>
+                  <circle cx="236" cy="138" r="4" fill="#22D3EE"/>
+                  <circle cx="54" cy="156" r="3.5" fill="#8B5CF6"/>
+                  <circle cx="132" cy="158" r="4" fill="#2563EB"/>
+                </g>
+              </svg>
+              <div id="heroCipherMatrix" class="hero-matrix-overlay">
+                <div class="hero-matrix-row"><span>01001011</span><span>K → X</span></div>
+                <div class="hero-matrix-row"><span>MOD 26</span><span>E(x)</span></div>
+                <div class="hero-matrix-row"><span>0xFF</span><span>256 ASCII</span></div>
+                <div class="hero-matrix-row"><span>det(K)</span><span>K<sup>-1</sup></span></div>
+              </div>
+              <div class="hero-scan-line"></div>
+            </div>
+          </div>
+
+          <!-- Active Algorithm Header -->
+          <div class="algo-header card glass-panel">
+            <div class="algo-header-main">
+              <div class="algo-badges">
+                <span id="algoDomainBadge" class="pill pill-blue">26 Huruf Alfabet (A–Z)</span>
+                <span id="algoTypeBadge" class="pill pill-neutral">Substitusi Polialfabetik</span>
+              </div>
+              <h2 id="algoTitle" class="algo-title">Vigenere Cipher Standard</h2>
+              <p id="algoDesc" class="algo-desc">
+                Menggeser setiap huruf plainteks menggunakan kunci kata yang diulang secara siklis pada alfabet 26 huruf (mod 26).
+              </p>
+            </div>
+            <div class="algo-header-actions">
+              <button id="loadSampleBtn" class="btn btn-ghost" type="button">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+                <span>Isi Contoh</span>
+              </button>
+              <button id="toggleInfoBtn" class="btn btn-outline" type="button" aria-expanded="false">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="16" x2="12" y2="12"></line>
+                  <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <span>Rumus Singkat</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Collapsible Quick Formula Drawer -->
+          <div id="quickFormulaDrawer" class="accordion-wrap" aria-hidden="true">
+            <div class="accordion-inner">
+              <div class="formula-banner card glass-panel">
+                <div class="formula-col">
+                  <span class="formula-label">Enkripsi</span>
+                  <code id="quickEncryptFormula" class="formula-code">Cᵢ = (Pᵢ + Kᵢ) mod 26</code>
+                </div>
+                <div class="formula-col">
+                  <span class="formula-label">Dekripsi</span>
+                  <code id="quickDecryptFormula" class="formula-code">Pᵢ = (Cᵢ - Kᵢ) mod 26</code>
+                </div>
+                <div class="formula-col formula-note-col">
+                  <span class="formula-label">Catatan Implementasi</span>
+                  <p id="quickFormulaNote" class="formula-note">Hanya huruf A–Z yang diproses; karakter non-alfabet dibuang.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 & 5. WORKBENCH + HASIL PROSES -->
+          <div class="workbench-grid">
+            <!-- LEFT: INPUT & KEY PANEL -->
+            <div class="panel-column">
+              <div class="card glass-panel workbench-card">
+                <div class="controls-bar">
+                  <div class="control-group">
+                    <span class="control-label">Mode Operasi</span>
+                    <div id="modeSegment" class="segmented" data-active="0">
+                      <span class="segmented-thumb" aria-hidden="true"></span>
+                      <button class="seg-btn active" data-mode="encrypt" type="button">Enkripsi</button>
+                      <button class="seg-btn" data-mode="decrypt" type="button">Dekripsi</button>
+                    </div>
+                  </div>
+
+                  <div class="control-group">
+                    <span class="control-label">Sumber Masukan</span>
+                    <div id="sourceSegment" class="segmented" data-active="0">
+                      <span class="segmented-thumb" aria-hidden="true"></span>
+                      <button class="seg-btn active" data-source="text" type="button">Ketik Teks</button>
+                      <button class="seg-btn" data-source="file" type="button">Unggah File</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Text Input Mode -->
+                <div id="textInputPane" class="input-pane active">
+                  <div class="field-header">
+                    <label for="messageInput" id="messageInputLabel" class="field-label">Plainteks / Pesan Masukan</label>
+                    <div class="field-meta">
+                      <span id="inputCounter" class="mono-stat">0 karakter</span>
+                      <span id="alphaCounter" class="mono-stat stat-pill">0 huruf A–Z</span>
+                    </div>
+                  </div>
+
+                  <div id="extInputFormatWrap" class="ext-format-bar hidden">
+                    <span class="ext-format-label">Format Input Teks:</span>
+                    <div class="mini-pills" role="group" aria-label="Format input Extended Vigenere">
+                      <button type="button" class="mini-pill active" data-ext-in="utf8">Teks UTF-8</button>
+                      <button type="button" class="mini-pill" data-ext-in="hex">Hex</button>
+                      <button type="button" class="mini-pill" data-ext-in="base64">Base64</button>
+                      <button type="button" class="mini-pill" data-ext-in="latin1">ASCII / Latin-1</button>
+                    </div>
+                  </div>
+
+                  <textarea
+                    id="messageInput"
+                    class="code-textarea"
+                    rows="6"
+                    placeholder="Ketik pesan di sini... (Contoh: Project Akhir Mata Kuliah Kriptografi 2026)"
+                    spellcheck="false"
+                  ></textarea>
+                </div>
+
+                <!-- File Input Mode -->
+                <div id="fileInputPane" class="input-pane">
+                  <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Pilih atau seret file ke sini">
+                    <input id="fileInput" type="file" hidden>
+                    <div class="drop-icon">
+                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                      </svg>
+                    </div>
+                    <p class="drop-title">Seret &amp; lepas file sembarang di sini, atau <span class="drop-link">telusuri perangkat</span></p>
+                    <p id="fileModeHint" class="drop-hint">Mendukung file teks (.txt, .csv, .json) maupun file biner (.png, .pdf, .bin, .zip).</p>
+                  </div>
+
+                  <div id="filePreviewCard" class="file-chip hidden">
+                    <div class="file-chip-top">
+                      <div class="file-chip-info">
+                        <div class="file-chip-icon">
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                          </svg>
+                        </div>
+                        <div>
+                          <div id="fileNameDisplay" class="file-name">document.txt</div>
+                          <div id="fileMetaDisplay" class="file-meta">0 B · application/octet-stream</div>
+                        </div>
+                      </div>
+                      <button id="clearFileBtn" class="icon-btn" type="button" title="Hapus file">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <line x1="18" y1="6" x2="6" y2="18"></line>
+                          <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                      </button>
+                    </div>
+                    <div id="fileContentPreview" class="file-snippet"></div>
+                  </div>
+                </div>
+
+                <div class="panel-divider"></div>
+
+                <!-- Dynamic Key Configuration -->
+                <div class="key-section">
+                  <div class="field-header">
+                    <span class="field-label">Konfigurasi Kunci</span>
+                    <span id="keyConstraintHint" class="key-hint">Panjang kunci bebas</span>
+                  </div>
+
+                  <!-- String Key -->
+                  <div id="keyStringGroup" class="key-group">
+                    <div id="extKeyFormatWrap" class="ext-format-bar hidden">
+                      <span class="ext-format-label">Format Kunci:</span>
+                      <div class="mini-pills">
+                        <button type="button" class="mini-pill active" data-ext-key="text">Teks (UTF-8)</button>
+                        <button type="button" class="mini-pill" data-ext-key="hex">Hex Bytes</button>
+                      </div>
+                    </div>
+                    <div class="input-with-meta">
+                      <input
+                        id="stringKeyInput"
+                        type="text"
+                        class="text-input mono-input"
+                        placeholder="Masukkan kunci (panjang bebas)..."
+                        value="KRIPTOGRAFI"
+                        autocomplete="off"
+                        spellcheck="false"
+                      >
+                      <span id="keyLengthBadge" class="input-suffix">11 karakter</span>
+                    </div>
+                  </div>
+
+                  <!-- Affine Key -->
+                  <div id="keyAffineGroup" class="key-group hidden">
+                    <div class="affine-inputs">
+                      <div class="affine-field">
+                        <label for="affineAInput" class="sub-label">Kunci Pengali (a) — <span class="muted">gcd(a, 26) = 1</span></label>
+                        <input id="affineAInput" type="number" class="text-input mono-input" value="5" step="1">
+                      </div>
+                      <div class="affine-field">
+                        <label for="affineBInput" class="sub-label">Kunci Geser (b) — <span class="muted">bilangan bulat bebas</span></label>
+                        <input id="affineBInput" type="number" class="text-input mono-input" value="8" step="1">
+                      </div>
+                    </div>
+                    <div class="affine-presets">
+                      <span class="sub-label">Nilai a valid (mod 26):</span>
+                      <div id="affinePresetsList" class="preset-chips"></div>
+                    </div>
+                    <div id="affineLiveStatus" class="status-inline status-ok">
+                      gcd(5, 26) = 1 · Invers a<sup>-1</sup> mod 26 = 21
+                    </div>
+                  </div>
+
+                  <!-- Hill Key -->
+                  <div id="keyHillGroup" class="key-group hidden">
+                    <div class="hill-toolbar">
+                      <div class="hill-size-wrap">
+                        <span class="sub-label">Mode Kunci:</span>
+                        <div class="mini-pills" id="hillModePills">
+                          <button type="button" class="mini-pill active" data-hill-mode="matrix">Matriks Angka</button>
+                          <button type="button" class="mini-pill" data-hill-mode="text">Kunci Teks</button>
+                        </div>
+                      </div>
+                      <div class="hill-size-wrap">
+                        <span class="sub-label">Ordo:</span>
+                        <select id="hillSizeSelect" class="select-input">
+                          <option value="2">2 × 2</option>
+                          <option value="3" selected>3 × 3</option>
+                          <option value="4">4 × 4</option>
+                          <option value="5">5 × 5</option>
+                        </select>
+                        <button id="hillRandomBtn" type="button" class="btn btn-sm btn-outline" title="Buat matriks acak yang pasti memiliki invers mod 26">
+                          Acak Valid
+                        </button>
+                      </div>
+                    </div>
+
+                    <div id="hillTextWrap" class="hidden">
+                      <input
+                        id="hillTextKeyInput"
+                        type="text"
+                        class="text-input mono-input"
+                        placeholder="Contoh: GYBNQKURP (3x3) atau HILL (2x2)"
+                        value="GYBNQKURP"
+                        spellcheck="false"
+                      >
+                      <p class="field-caption">Setiap huruf dipetakan ke angka A=0..Z=25 ke dalam matriks n×n.</p>
+                    </div>
+
+                    <div id="hillMatrixEditor" class="hill-matrix-grid"></div>
+                    <div class="hill-status-row">
+                      <div id="hillLiveStatus" class="status-inline status-ok">
+                        det(K) ≡ 25 mod 26 · Invers valid (det<sup>-1</sup> = 25)
+                      </div>
+                      <button id="hillAutoFixBtn" type="button" class="btn btn-sm btn-outline hidden">
+                        Sesuaikan agar Valid
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Error Banner -->
+                <div id="errorBanner" class="error-banner hidden" role="alert">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                  </svg>
+                  <span id="errorText"></span>
+                </div>
+
+                <!-- Primary Action Buttons -->
+                <div class="action-row">
+                  <button id="processBtn" class="btn btn-gradient btn-lg" type="button">
+                    <span class="btn-spinner" aria-hidden="true"></span>
+                    <span id="processBtnLabel">Enkripsi Sekarang</span>
+                    <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                  </button>
+                  <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+                </div>
+                <div class="shortcut-hint">Pintasan cepat: <kbd>Ctrl</kbd> + <kbd>Enter</kbd> untuk menjalankan proses</div>
+              </div>
+            </div>
+
+            <!-- RIGHT: OUTPUT & VISUALIZATION PANEL -->
+            <div class="panel-column">
+              <div class="card glass-panel workbench-card output-card">
+                <div class="output-header">
+                  <div>
+                    <span class="field-label">Hasil Proses</span>
+                    <span id="resultStatusBadge" class="result-badge muted-badge">Menunggu eksekusi</span>
+                  </div>
+                  <div class="output-actions">
+                    <button id="swapBtn" class="btn btn-sm btn-outline" type="button" disabled title="Pindahkan hasil ke input dan balik mode Enkripsi/Dekripsi">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="17 1 21 5 17 9"></polyline>
+                        <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                        <polyline points="7 23 3 19 7 15"></polyline>
+                        <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                      </svg>
+                      <span>Pakai sbg Input</span>
+                    </button>
+                    <button id="copyBtn" class="btn btn-sm btn-outline" type="button" disabled>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                      </svg>
+                      <span>Salin</span>
+                    </button>
+                    <button id="downloadBtn" class="btn btn-sm btn-cyan-soft" type="button" disabled>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                      </svg>
+                      <span>Unduh Hasil</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Normalized Plaintext Summary -->
+                <div id="normalizedSummaryBox" class="normalized-box hidden">
+                  <div class="norm-row">
+                    <span class="norm-label">Input Ternormalisasi (A–Z):</span>
+                    <code id="normalizedInputPreview" class="norm-value"></code>
+                  </div>
+                  <div id="strippedInfoRow" class="norm-note"></div>
+                </div>
+
+                <!-- Standard Text Output View -->
+                <div id="standardOutputWrap" class="output-display-wrap">
+                  <textarea
+                    id="outputTextarea"
+                    class="code-textarea output-textarea"
+                    rows="6"
+                    readonly
+                    placeholder="Hasil enkripsi atau dekripsi akan muncul di sini..."
+                  ></textarea>
+                </div>
+
+                <!-- Extended Vigenere Multi-View Output -->
+                <div id="extendedOutputWrap" class="hidden">
+                  <div class="ext-out-tabs">
+                    <button type="button" class="mini-pill active" data-ext-out="hexdump">Hex Dump</button>
+                    <button type="button" class="mini-pill" data-ext-out="base64">Base64</button>
+                    <button type="button" class="mini-pill" data-ext-out="hex">Hex String</button>
+                    <button type="button" class="mini-pill" data-ext-out="text">Teks (UTF-8 / Latin-1)</button>
+                  </div>
+                  <pre id="extendedOutputPre" class="hex-dump-box">Hasil biner / ASCII 256 karakter akan ditampilkan di sini...</pre>
+                </div>
+
+                <!-- 6. VISUALISASI ALGORITMA -->
+                <div class="visualizer-section">
+                  <div class="visualizer-header">
+                    <span class="field-label">Inspeksi Kunci &amp; Proses Matriks</span>
+                    <span id="visualizerSubtitle" class="muted-small">Visualisasi otomatis diperbarui setelah proses</span>
+                  </div>
+                  <div id="visualizerBody" class="visualizer-body">
+                    <div class="empty-visualizer">
+                      Jalankan enkripsi atau dekripsi untuk melihat detail pembentukan kunci, matriks, atau aliran karakter.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Frequency & Entropy Analysis -->
+                <div id="frequencySection" class="visualizer-section hidden">
+                  <div class="visualizer-header">
+                    <span class="field-label">Analisis Distribusi Frekuensi</span>
+                    <span id="entropyBadge" class="mono-stat stat-pill"></span>
+                  </div>
+                  <div id="frequencyBody" class="frequency-body"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. VIEW 2: RIWAYAT PROSES -->
+        <section id="view-history" class="view-panel">
+          <div class="card glass-panel section-card">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Riwayat Proses Kriptografi</h2>
+                <p class="section-subtitle">Catatan enkripsi dan dekripsi yang telah dijalankan pada sesi laboratorium ini.</p>
+              </div>
+              <div class="section-actions">
+                <button id="exportHistoryBtn" class="btn btn-outline" type="button">
+                  Ekspor CSV
+                </button>
+                <button id="clearHistoryBtn" class="btn btn-outline btn-danger-outline" type="button">
+                  Hapus Semua Riwayat
+                </button>
+              </div>
+            </div>
+
+            <div class="table-scroll">
+              <table class="history-table">
+                <thead>
+                  <tr>
+                    <th>No</th>
+                    <th>Waktu</th>
+                    <th>Algoritma</th>
+                    <th>Mode</th>
+                    <th>Kunci</th>
+                    <th>Input</th>
+                    <th>Output</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="historyTableBody">
+                  <tr>
+                    <td colspan="8" class="empty-cell">Belum ada riwayat proses. Jalankan enkripsi atau dekripsi pada Workbench.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: TEORI & RUMUS -->
+        <section id="view-guide" class="view-panel">
+          <div class="guide-grid">
+            <article class="card glass-panel guide-card">
+              <span class="pill pill-blue">26 Huruf Alfabet</span>
+              <h3>a) Vigenere Cipher Standard</h3>
+              <p>Substitusi polialfabetik dengan kunci kata berulang. Karakter non-alfabet dibuang sebelum proses.</p>
+              <div class="formula-box">
+                <code>E(Pᵢ) = (Pᵢ + Kᵢ mod m) mod 26</code>
+                <code>D(Cᵢ) = (Cᵢ - Kᵢ mod m) mod 26</code>
+              </div>
+            </article>
+
+            <article class="card glass-panel guide-card">
+              <span class="pill pill-blue">26 Huruf Alfabet</span>
+              <h3>b) Auto-Key Vigenere Cipher</h3>
+              <p>Mengatasi pengulangan kunci periodik dengan menyambungkan plainteks di belakang kunci awal.</p>
+              <div class="formula-box">
+                <code>K_stream = K_awal + Plainteks</code>
+                <code>Pᵢ = (Cᵢ - K_stream[i]) mod 26</code>
+              </div>
+            </article>
+
+            <article class="card glass-panel guide-card">
+              <span class="pill pill-emerald">256 Karakter ASCII</span>
+              <h3>c) Extended Vigenere Cipher</h3>
+              <p>Memperluas domain ke seluruh 256 nilai byte (0–255) sehingga mampu mengenkripsi teks penuh maupun file biner sembarang (gambar, PDF, arsip).</p>
+              <div class="formula-box">
+                <code>E(Bᵢ) = (Bᵢ + Kᵢ mod m) mod 256</code>
+                <code>D(Bᵢ) = (Bᵢ - Kᵢ mod m) mod 256</code>
+              </div>
+            </article>
+
+            <article class="card glass-panel guide-card">
+              <span class="pill pill-blue">26 Huruf Alfabet</span>
+              <h3>d) Playfair Cipher</h3>
+              <p>Cipher digraf berbasis bujur sangkar kunci 5×5 (I dan J digabung). Pasangan huruf kembar dipisah dengan huruf sisipan X/Q.</p>
+              <div class="formula-box">
+                <code>Sebaris: geser kanan/kiri (mod 5)</code>
+                <code>Sekolom: geser bawah/atas (mod 5)</code>
+                <code>Berbeda: tukar indeks kolom</code>
+              </div>
+            </article>
+
+            <article class="card glass-panel guide-card">
+              <span class="pill pill-blue">26 Huruf Alfabet</span>
+              <h3>e) Affine Cipher</h3>
+              <p>Transformasi linear modulo 26 dengan pengali a (harus koprima dengan 26, gcd(a, 26) = 1) dan pergeseran b.</p>
+              <div class="formula-box">
+                <code>E(x) = (a·x + b) mod 26</code>
+                <code>D(y) = a<sup>-1</sup>·(y - b) mod 26</code>
+              </div>
+            </article>
+
+            <article class="card glass-panel guide-card">
+              <span class="pill pill-blue">26 Huruf Alfabet</span>
+              <h3>f) Hill Cipher</h3>
+              <p>Substitusi poligrafik berbasis perkalian matriks kunci n×n modulo 26. Matriks K harus memiliki invers modulo 26 (gcd(det(K), 26) = 1).</p>
+              <div class="formula-box">
+                <code>C = K · P mod 26</code>
+                <code>P = K<sup>-1</sup> · C mod 26, K<sup>-1</sup> = det(K)<sup>-1</sup> · adj(K) mod 26</code>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Cipher Modules & App Scripts -->
+  <script defer src="js/ciphers/utils.js"></script>
+  <script defer src="js/ciphers/vigenere.js"></script>
+  <script defer src="js/ciphers/autokey.js"></script>
+  <script defer src="js/ciphers/extendedVigenere.js"></script>
+  <script defer src="js/ciphers/playfair.js"></script>
+  <script defer src="js/ciphers/affine.js"></script>
+  <script defer src="js/ciphers/hill.js"></script>
+  <script defer src="js/ui/visualizer.js"></script>
+  <script defer src="js/ui/history.js"></script>
+  <script defer src="js/ui/effects.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
